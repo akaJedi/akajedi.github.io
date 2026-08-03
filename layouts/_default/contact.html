@@ -1,17 +1,17 @@
 {{ define "main" }}
 {{- $ru := eq .Lang "ru" -}}
-<section id="main" class="contact-page" data-chat-contact-page>
+<section id="main" class="contact-page">
   <header class="contact-page__hero">
     <p class="contact-page__kicker"><span aria-hidden="true"></span>{{ if $ru }}Контакт{{ else }}Contact{{ end }}</p>
     <h1>{{ if $ru }}Давайте поговорим.{{ else }}Let’s talk.{{ end }}</h1>
     <p class="contact-page__lead">
-      {{ if $ru }}Открываю приватный чат на сайте. Оставьте контекст и контактные данные — разговор сохранится, и вы сможете вернуться за ответом позже.{{ else }}Opening the private website chat. Leave the context and your contact details—the conversation is saved, so you can return for the reply later.{{ end }}
+      {{ if $ru }}Личные и рабочие контакты теперь на tolochko.ru.{{ else }}Personal and professional contact now lives at tolochko.ru.{{ end }}
     </p>
-    <button class="contact-page__chat-open" type="button" data-chat-contact-open aria-haspopup="dialog" aria-controls="site-chat-panel">
-      <span>{{ if $ru }}Открыть чат{{ else }}Open chat{{ end }}</span>
+    <a class="contact-page__chat-open" href="https://tolochko.ru/contact/">
+      <span>tolochko.ru/contact</span>
       <span aria-hidden="true">→</span>
-    </button>
-    <noscript><p class="contact-page__noscript">{{ if $ru }}Для чата требуется JavaScript. Вы также можете выбрать время через <a href="https://f12.setmore.com">Setmore</a>.{{ else }}The website chat requires JavaScript. You can also <a href="https://f12.setmore.com">schedule time through Setmore</a>.{{ end }}</p></noscript>
+    </a>
+    <p class="contact-page__noscript">{{ if $ru }}Можно также запланировать время через <a href="https://f12.setmore.com">Setmore</a>.{{ else }}You can also <a href="https://f12.setmore.com">schedule time through Setmore</a>.{{ end }}</p>
   </header>
 </section>
 {{ end }}
