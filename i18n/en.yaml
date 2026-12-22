@@ -47,10 +47,10 @@
 
 ## Homepage head title
 - id: "head_title"
-  translation: "F12 — Free tools for engineers | IT Systems Operations Engineer"
+  translation: "F12 Lab — Free tools for engineers"
 
 - id: "head_description"
-  translation: "A growing toolbox of free, honest utilities for infrastructure and IT engineers, built by an IT Systems Operations Engineer."
+  translation: "Free tools for network diagnostics, domain health, security and infrastructure operations."
 
 
 ## Blog

@@ -12,7 +12,7 @@ translationKey = "homepage"
     <p class="summer-hero__role">A small toolbox, always growing</p>
     <p class="summer-hero__lead">Small, honest tools for the everyday friction of infrastructure and ops work — checking an IP, working out a subnet, generating a password safely. No accounts, no upsells, no dark patterns.</p>
     <p class="summer-hero__context">Everything here runs client-side wherever that's possible, and says plainly what it does and doesn't send anywhere. If it saves one engineer five minutes at 2am, it's done its job.</p>
-    <p class="summer-hero__note">Built and maintained by <a href="https://tolochko.ru/about/">Denis Tolochko</a>, an IT Systems Operations Engineer — <a href="/contact/">say hello</a> or <a href="/tools/">browse the tools</a>.</p>
+    <p class="summer-hero__note">Maintained by <a href="https://tolochko.ru/about/">Denis Tolochko</a>. <a href="/contact/">Contact F12</a>.</p>
   </div>
   <div class="summer-signal">
     <div class="summer-signal__ring summer-signal__ring--one" data-signal-wheel role="button" tabindex="0" aria-label="Swipe down to accelerate the wheel"></div>
@@ -74,35 +74,3 @@ translationKey = "homepage"
 
 {{< tools-preview >}}
 
-<section class="summer-proof">
-  <div>
-    <p class="summer-kicker">Who's behind this</p>
-    <h2><a href="https://tolochko.ru/about/">Denis Tolochko</a>, IT Systems Operations Engineer.</h2>
-  </div>
-  <div class="summer-proof__links">
-    <a href="https://tolochko.ru/about/">Author</a>
-    <a href="https://tolochko.ru/experience/">Experience</a>
-    <a href="https://tolochko.ru/resume/">Resume</a>
-  </div>
-</section>
-
-<section class="summer-notes">
-  <div class="summer-notes__visual" aria-hidden="true">
-    <span></span><span></span><span></span><span></span>
-  </div>
-  <div>
-    <p class="summer-kicker">Notes and research</p>
-    <h2>Writing about infrastructure, operations, and the work behind the work.</h2>
-    <p>Short technical notes, longer career reflections, and practical documentation from systems work.</p>
-    <a class="summer-read-more" href="https://tolochko.ru/blog/">Read the blog</a>
-  </div>
-</section>
-
-<section class="summer-social">
-  {{< platform-links >}}
-    {{< link icon="square-github" label="GitHub" url="https://github.com/akajedi" >}}
-    {{< link icon="linkedin" label="LinkedIn" url="https://www.linkedin.com/in/denistolochko" >}}
-    {{< link icon="square-twitter" label="Twitter" url="https://twitter.com/denistolochko" >}}
-    {{< link icon="email" label="Contact" url="/contact/" >}}
-  {{< /platform-links >}}
-</section>

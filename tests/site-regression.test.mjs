@@ -64,10 +64,10 @@ test("Hugo generates the site's core routes", async () => {
     "index.html",
     "404.html",
     "contact/index.html",
-    "skills/index.html",
+    "tools/index.html",
     "search/index.html",
-    "blog/yurga-station/index.html",
-    "blog/page/2/index.html",
+    "tools/domain-lookup/index.html",
+    "ru/tools/index.html",
     "index.json",
   ];
 
@@ -98,9 +98,9 @@ test("every core page contains exactly one Google Analytics tag", async () => {
     "index.html",
     "404.html",
     "contact/index.html",
-    "skills/index.html",
+    "tools/index.html",
     "search/index.html",
-    "blog/yurga-station/index.html",
+    "tools/domain-lookup/index.html",
   ];
 
   for (const page of pages) {
@@ -120,15 +120,15 @@ test("every core page contains exactly one Google Analytics tag", async () => {
 
 test("search index is populated, unique, and includes useful previews", async () => {
   const entries = JSON.parse(await readBuilt("index.json"));
-  assert.ok(entries.length > 50, "search index unexpectedly contains too few pages");
+  assert.ok(entries.length >= 5, "search index unexpectedly contains too few pages");
 
   const links = entries.map((entry) => entry.link);
   assert.equal(new Set(links).size, links.length, "search index contains duplicate URLs");
 
-  const station = entries.find((entry) => entry.link === "/blog/yurga-station/");
-  assert.ok(station, "Yurga station article is missing from search");
-  assert.match(station.contents, /Yurga station opened in 1906/i);
-  assert.ok(station.summary.length > 40, "search preview should contain useful text");
+  const tool = entries.find((entry) => entry.link === "/tools/domain-lookup/");
+  assert.ok(tool, "domain lookup tool is missing from search");
+  assert.ok(tool.summary.length > 40, "search preview should contain useful text");
+  assert.ok(links.every((link) => !/\/(author|experience|skills|resume|blog|education)\//.test(link)), "personal pages must not appear in search");
 
   const template = await readSource("layouts/_default/index.json");
   assert.match(template, /Scratch\.Set "index" slice/);
@@ -148,49 +148,26 @@ test("search client uses the language-aware index and deduplicates results", asy
   assert.match(template, /data-search-index=/);
 });
 
-test("contact route uses the persistent sidebar as its only message form", async () => {
-  const html = await readBuilt("contact/index.html");
-
-  assert.equal((html.match(/class=contact__form/g) || []).length, 0, "legacy contact form must not render");
-  assert.equal((html.match(/data-chat-start-form/g) || []).length, 1, "chat start form must render once");
-  assert.match(html, /data-chat-contact-page/);
-  assert.match(html, /data-chat-contact-open/);
-  assert.match(html, /class=site-chat__channels/);
-  assert.match(html, /f12\.setmore\.com/);
-  assert.match(html, /keybase\.io\/akajedi/);
-  assert.match(html, /pgp-key/);
-  assert.doesNotMatch(html, /contact-page__fallback/);
+test("contact route provides the F12 support and personal-site handoff", async () => {
+  for (const route of ["contact/index.html", "ru/contact/index.html"]) {
+    const html = await readBuilt(route);
+    assert.doesNotMatch(html, /data-chat-start-form/);
+    assert.match(html, /https:\/\/tolochko\.ru\/(?:ru\/)?contact\//);
+  }
 });
 
-test("skills percentages match their bars and experience stays visible", async () => {
-  const html = await readBuilt("skills/index.html");
-
-  const displayed = Array.from(
-    html.matchAll(/class=skill-range[^>]*>(\d+) \/ 100</g),
-    (match) => Number(match[1]),
-  );
-  const bars = Array.from(
-    html.matchAll(/role=progressbar[^>]*aria-valuenow=(\d+)/g),
-    (match) => Number(match[1]),
-  );
-
-  assert.ok(
-    displayed.length >= 20,
-    "skills page unexpectedly contains too few proficiency values",
-  );
-  assert.deepEqual(
-    displayed,
-    bars,
-    "displayed skill values must match their progress bars",
-  );
-  assert.doesNotMatch(html, />0 \/ 100</);
-
-  const years = Array.from(
-    html.matchAll(/class=skill-years[^>]*>[\s\S]*?<strong>(\d+\+)<\/strong>\s*<span>years<\/span>/g),
-    (match) => match[1],
-  );
-  assert.equal(years.length, displayed.length, "every skill must show experience years");
-  assert.ok(years.every((value) => /^\d+\+$/.test(value)), "experience must be numeric");
+test("personal archive is absent from F12 output and navigation", async () => {
+  for (const prefix of ["", "ru/"]) {
+    for (const section of ["author", "experience", "education", "skills", "resume", "blog", "denistolochko"]) {
+      const redirect = await readBuilt(prefix + section + "/index.html");
+      assert.match(redirect, /name="?robots"? content="?noindex/);
+      assert.match(redirect, /https:\/\/tolochko\.ru\//);
+      assert.doesNotMatch(redirect, /class="?site-header/);
+    }
+    const html = await readBuilt(prefix + "index.html");
+    assert.match(html, /F12 Lab/);
+    assert.doesNotMatch(html, /linkedin\.com\/in\/denistolochko|twitter\.com\/denistolochko/);
+  }
 });
 
 test("shared grid, responsive layout, and transparent fields stay intact", async () => {
@@ -268,20 +245,7 @@ test("only tile four plays the supplied coffee track and tiles stay hidden on mo
   assert.match(css, /span:nth-child\(4\):hover[\s\S]*linear-gradient\(145deg, #a87958, #5d3b29\)/);
 });
 
-test("blog introduction appears only on page one and collapses on mobile", async () => {
-  const [firstPage, secondPage, russianPage, css] = await Promise.all([
-    readBuilt("blog/index.html"),
-    readBuilt("blog/page/2/index.html"),
-    readBuilt("ru/blog/index.html"),
-    readSource("assets/css/custom.css"),
-  ]);
 
-  assert.match(firstPage, /class=blog-archive__hero/);
-  assert.doesNotMatch(secondPage, /class=blog-archive__hero/);
-  assert.match(firstPage, /class=blog-archive__intro-toggle/);
-  assert.match(russianPage, /Показать описание/);
-  assert.match(css, /@media \(max-width:\s*575px\)[\s\S]*blog-archive__intro-toggle:not\(\[open\]\)[\s\S]*display:\s*none/);
-});
 
 test("language and theme controls are always visible, not gated behind a hidden trigger", async () => {
   const [partial, script, css, english, russian] = await Promise.all([
@@ -328,47 +292,9 @@ test("every Russian nav menu URL resolves to a real page in the build", async ()
     );
   }
 });
-test("author story reveals one deeper layer at a time", async () => {
-  const [author, skills, experience, evidence, resume, personal] =
-    await Promise.all([
-      readBuilt("author/index.html"),
-      readBuilt("skills/index.html"),
-      readBuilt("experience/index.html"),
-      readBuilt("author/evidence/index.html"),
-      readBuilt("resume/index.html"),
-      readBuilt("denistolochko/index.html"),
-    ]);
 
-  // The /about -> /author rename must not silently drop the .page-about
-  // CSS scoping that the bio layout still relies on.
-  assert.match(author, /page-author page-about/);
-  assert.match(author, /See the technical depth/);
-  assert.match(skills, /Follow the career/);
-  assert.match(experience, /Read the evidence/);
-  assert.match(evidence, /Education and colleague feedback/);
-  assert.match(evidence, /Colleague feedback/);
-  assert.match(evidence, /Open the résumé hub/);
-  assert.match(resume, /Go beyond the résumé/);
-  assert.match(personal, /Enter the Yurga archive/);
-});
 
-test("Russian author story follows the same progressive path", async () => {
-  const [author, skills, experience, evidence, personal] =
-    await Promise.all([
-      readBuilt("ru/author/index.html"),
-      readBuilt("ru/skills/index.html"),
-      readBuilt("ru/experience/index.html"),
-      readBuilt("ru/author/evidence/index.html"),
-      readBuilt("ru/denistolochko/index.html"),
-    ]);
 
-  assert.match(author, /Увидеть техническую глубину/);
-  assert.match(skills, /Пройти по карьере/);
-  assert.match(experience, /Прочитать подтверждения/);
-  assert.match(evidence, /Отзывы коллег/);
-  assert.match(evidence, /Выйти за пределы резюме/);
-  assert.match(personal, /Войти в архив Юрги/);
-});
 
 test("breadcrumb bar and content sections don't fight over horizontal sizing", async () => {
   // .breadcrumb-bar and main#main-content both carry Bootstrap's plain
@@ -469,4 +395,22 @@ test("domain inspector exposes a durable, accessible propagation-watch timeline"
   assert.match(worker, /classifyDomainWatchAlert/);
   assert.match(wrangler, /DNS_WATCH_TELEGRAM_DOMAINS = "f12[.]biz,zolotoy-telenok42[.]ru"/);
   assert.match(wrangler, /"2-59\/5 [*] [*] [*] [*]"/);
+});
+
+
+test("legacy personal routes have matching cross-domain redirect fallbacks", async () => {
+  const rules = (await readBuilt("_redirects")).trim().split("\n");
+  assert.ok(rules.length >= 140);
+  const seen = new Set();
+  for (const rule of rules) {
+    const [source, target, status] = rule.split(/\s+/);
+    assert.equal(status, "301");
+    assert.match(target, /^https:\/\/tolochko\.ru\//);
+    assert.ok(!seen.has(source), `duplicate redirect ${source}`);
+    seen.add(source);
+    const html = await readBuilt(source.slice(1) + "index.html");
+    assert.ok(html.includes(target), `fallback mismatch for ${source}`);
+    assert.match(html, /http-equiv="?refresh/);
+    assert.match(html, /name="?robots"? content="?noindex/);
+  }
 });

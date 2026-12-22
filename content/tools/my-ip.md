@@ -4,7 +4,6 @@ description: "Your current public IP address — in the browser or from the term
 searchDescription: "Quickly check your public IPv4 or IPv6 address, in the browser or via curl."
 layout: "my-ip"
 toolScript: "js/tools/my-ip.js"
-searchExclude: true
 ---
 
 <section class="tool-card" aria-labelledby="tool-myip-title">

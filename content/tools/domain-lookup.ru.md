@@ -4,7 +4,6 @@ description: "Аудит DNS и регистрации со сравнением
 searchDescription: "Проверка состояния DNS и сравнение резолверов: NS, DNSSEC, MX, SPF, DMARC, CAA, MTA-STS и срок регистрации."
 layout: "domain-lookup"
 toolScript: "js/tools/domain-lookup.js"
-searchExclude: true
 ---
 
 <section class="tool-card domain-inspector" aria-labelledby="tool-lookup-title">

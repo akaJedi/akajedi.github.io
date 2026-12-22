@@ -2,7 +2,7 @@ baseURL = "https://www.f12.biz"
 relativeURLs = true
 canonifyURLs = true
 enableRobotsTXT = true
-title = "Denis Tolochko Personal website"
+title = "F12 Lab"
 languageCode = "en"
 
 [pagination]
@@ -75,23 +75,13 @@ target = "assets/css/bootstrap-print.css"
 
 
 [params]
-title = 'Denis Tolochko - IT Systems Operations Engineer'
-description = 'IT Systems Operations Engineer specializing in infrastructure, cloud, and automation. Sharing projects, skills, and updates from over 15 years in tech across support, security, and DevOps.'
+title = 'F12 Lab — Tools for Infrastructure and Operations'
+description = 'Free practical tools for network diagnostics, domain inspection, security, and infrastructure operations.'
 #images = ['/img/og-img.png']
-sections = [
-  "showcase",
-  "about",
-  "education",
-  "experience",
-  "client-and-work",
-  "testimonial",
-  "contact",
-  "newsletter",
-]
+sections = []
 # If you want to display an image logo in the header, you can add it here
 # logo = '/img/hugo.svg'
 
-homepageExperienceCount = 6
 
 [params.chat]
 turnstileSiteKey = "0x4AAAAAAD4sOQrB_w1S3WdR"
@@ -190,20 +180,6 @@ name = 'Инструменты'
 URL = '/ru/tools'
 weight = 1
 [[languages.ru.menus.header]]
-name = 'Автор'
-URL = '/ru/author'
-weight = 2
-[[languages.ru.menus.header]]
-name = 'Навыки'
-URL = '/ru/skills'
-weight = 3
-
-[[languages.ru.menus.header]]
-name = "Блог"
-URL = "/ru/blog"
-weight = 5
-
-[[languages.ru.menus.header]]
 pre = "email"
 name = "Связаться"
 URL = "/ru/contact"
@@ -214,16 +190,6 @@ pre = "search"
 name = "Поиск"
 URL = "/ru/search"
 weight = 7
-
-[[languages.ru.menus.footer]]
-name = "Автор"
-URL = "/ru/author"
-weight = 2
-
-[[languages.ru.menus.footer]]
-name = "Блог"
-URL = "/ru/blog"
-weight = 3
 
 [[languages.ru.menus.footer]]
 name = "Связаться"

@@ -5,42 +5,14 @@
   {{- if and (not .Draft) (not .Params.searchExclude) (not ($seen.Get $link)) -}}
     {{- $seen.Set $link true -}}
     {{- $description := "" -}}
-    {{- if eq .Kind "section" -}}
-      {{- if eq .Section "about" -}}
-        {{- if eq .Lang "ru" -}}
-          {{- $description = "Специалист по IT-операциям и инфраструктуре, автоматизации и облачным системам." -}}
-        {{- else -}}
-          {{- $description = "IT Systems Operations Engineer focused on infrastructure, automation, and cloud operations." -}}
-        {{- end -}}
-      {{- else if eq .Section "experience" -}}
-        {{- if eq .Lang "ru" -}}
-          {{- $description = "История карьеры в IT-операциях, инфраструктуре, поддержке и крупных миграциях." -}}
-        {{- else -}}
-          {{- $description = "Career history in IT operations, infrastructure engineering, support, and enterprise migrations." -}}
-        {{- end -}}
-      {{- else if eq .Section "skills" -}}
-        {{- if eq .Lang "ru" -}}
-          {{- $description = "Облако, поддержка, безопасность, автоматизация и DevOps-навыки в корпоративных средах." -}}
-        {{- else -}}
-          {{- $description = "Cloud, support, security, automation, and DevOps skills across enterprise environments." -}}
-        {{- end -}}
-      {{- else if eq .Section "resume" -}}
-        {{- $description = "Downloadable resumes for hardware deployment and DevOps/platform roles." -}}
-      {{- else if eq .Section "blog" -}}
-        {{- if eq .Lang "ru" -}}
-          {{- $description = "Технические заметки, разборы проектов и размышления о карьере и автоматизации." -}}
-        {{- else -}}
-          {{- $description = "Technical notes, project writeups, and career reflections on infrastructure and automation." -}}
-        {{- end -}}
-      {{- end -}}
-    {{- else if .Params.searchDescription -}}
+    {{- if .Params.searchDescription -}}
       {{- $description = .Params.searchDescription -}}
     {{- else if .Params.description -}}
       {{- $description = .Params.description -}}
     {{- end -}}
     {{- $description = $description | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace -}}
     {{- $contents := .RawContent | markdownify | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace -}}
-    {{- $summary := $contents | truncate 220 -}}
+    {{- $summary := ($description | default $contents) | truncate 220 -}}
     {{- $tags := "" -}}
     {{- with .Params.tags -}}
       {{- $tags = delimit . ", " -}}

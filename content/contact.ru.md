@@ -6,5 +6,5 @@ outputs: ["HTML"]
 hideTitle: true
 draft: false
 translationKey: "contact"
-summary: "Откройте приватный чат на сайте с Денисом Толочко."
+summary: "Поддержка и обратная связь F12."
 ---

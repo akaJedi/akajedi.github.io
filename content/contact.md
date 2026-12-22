@@ -6,5 +6,5 @@ outputs: ["HTML"]
 hideTitle: true
 draft: false
 translationKey: "contact"
-summary: "Open a private website conversation with Denis Tolochko."
+summary: "F12 tools support and feedback."
 ---

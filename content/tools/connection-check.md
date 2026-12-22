@@ -4,7 +4,6 @@ description: "See exactly what your connection and browser expose to this site â
 searchDescription: "Check your IP, ISP, TLS version, and whether WebRTC or canvas fingerprinting can leak information about you."
 layout: "connection-check"
 toolScript: "js/tools/connection-check.js"
-searchExclude: true
 ---
 
 <p class="tools-note">Everything on this page is either computed directly in your own browser, or read from information Cloudflare's network already sees for every request it handles. Nothing here is stored, logged, or sent anywhere beyond this one request â€” you're only seeing your own data, echoed back to you.</p>

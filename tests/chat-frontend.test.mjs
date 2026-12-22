@@ -7,14 +7,14 @@ import test from "node:test";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (name) => readFile(path.join(root, name), "utf8");
 
-test("chat widget is mounted once by both shared Hugo templates", async () => {
+test("chat widget remains available for backend maintenance without being mounted on F12", async () => {
   const [base, home, partial] = await Promise.all([
     read("layouts/_default/baseof.html"),
     read("layouts/_default/home.html"),
     read("layouts/partials/chat-widget.html"),
   ]);
-  assert.equal(base.split('partial "chat-widget.html"').length - 1, 1);
-  assert.equal(home.split('partial "chat-widget.html"').length - 1, 1);
+  assert.equal(base.split('partial "chat-widget.html"').length - 1, 0);
+  assert.equal(home.split('partial "chat-widget.html"').length - 1, 0);
   assert.match(partial, /data-chat-widget/);
   assert.match(partial, /data-chat-panel/);
   assert.match(partial, /role="dialog"/);
@@ -49,7 +49,7 @@ test("chat widget is mounted once by both shared Hugo templates", async () => {
   assert.doesNotMatch(partial, /verified by Cloudflare/i);
 });
 
-test("Contact routes and links use the persistent chat sidebar", async () => {
+test("Contact routes offer project feedback and security channels", async () => {
   const [contact, partial, script, english, russian] = await Promise.all([
     read("layouts/_default/contact.html"),
     read("layouts/partials/chat-widget.html"),
@@ -57,10 +57,11 @@ test("Contact routes and links use the persistent chat sidebar", async () => {
     read("content/contact.md"),
     read("content/contact.ru.md"),
   ]);
-  assert.match(contact, /data-chat-contact-page/);
-  assert.match(contact, /data-chat-contact-open/);
-  assert.match(contact, /Let’s talk\./);
-  assert.match(contact, /Давайте поговорим\./);
+  assert.doesNotMatch(contact, /data-chat-contact-page/);
+  assert.match(contact, /tolochko\.ru/);
+  assert.match(contact, /F12 support/);
+  assert.match(contact, /Поддержка F12/);
+  assert.match(contact, /security@f12\.biz/);
   assert.doesNotMatch(contact, /contact-page__fallback|contact-page__channels|\{\{ \.Content \}\}/);
   assert.doesNotMatch(english + russian, /contact-section/);
   assert.match(partial, /site-chat__channels/);
@@ -148,7 +149,7 @@ test("widget CSS retains accessible targets, focus, responsive layout, and reduc
   assert.match(css, /\.site-chat__accountability summary:focus-visible/);
 });
 
-test("homepage hero explains both operational value and openness to opportunities", async () => {
+test("homepage hero explains operational value and project feedback", async () => {
   const [english, russian, css] = await Promise.all([
     read("content/home/home.md"),
     read("content/home/home.ru.md"),
@@ -156,9 +157,9 @@ test("homepage hero explains both operational value and openness to opportunitie
   ]);
   assert.match(english, /summer-hero__context/);
   assert.match(english, /client-side/);
-  assert.match(english, /say hello/);
+  assert.match(english, /Contact F12/);
   assert.match(russian, /стороне клиента/);
-  assert.match(russian, /напишите мне/);
+  assert.match(russian, /Связаться с F12/);
   assert.match(css, /body\.home \.summer-hero \{[\s\S]*max-width: 1180px[\s\S]*width: calc\(100% - 3rem\)/);
   assert.match(css, /body\.home \.header > \.container \{[\s\S]*max-width: 1180px[\s\S]*width: calc\(100% - 3rem\)/);
 });
