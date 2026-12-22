@@ -33,5 +33,8 @@
   },
   "dependencies": {
     "@sentry/cloudflare": "^10.66.0"
+  },
+  "optionalDependencies": {
+    "sass-embedded-linux-x64": "1.109.0"
   }
 }
