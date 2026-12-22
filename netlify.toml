@@ -1,0 +1,6 @@
+[build]
+  command = "PATH=\"$PWD/node_modules/sass-embedded-linux-x64/dart-sass:$PATH\" hugo --gc --minify --environment production && sed -i 's/ 301$/ 301!/' public/_redirects"
+  publish = "public"
+
+[build.environment]
+  HUGO_VERSION = "0.172.3"
