@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { after, before, test } from "node:test";
 import { readFile, readdir, rm, stat } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -24,6 +25,8 @@ before(async () => {
     rm(cache, { recursive: true, force: true }),
   ]);
 
+  const sassDir = path.join(root, "node_modules", "sass-embedded-linux-x64", "dart-sass");
+  const buildPath = existsSync(sassDir) ? sassDir + path.delimiter + process.env.PATH : process.env.PATH;
   const build = spawnSync(
     "hugo",
     [
@@ -39,7 +42,7 @@ before(async () => {
     {
       cwd: root,
       encoding: "utf8",
-      env: { ...process.env, HUGO_ENVIRONMENT: "production" },
+      env: { ...process.env, PATH: buildPath, HUGO_ENVIRONMENT: "production" },
     },
   );
 
