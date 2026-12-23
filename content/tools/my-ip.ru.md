@@ -4,7 +4,6 @@ description: "Ваш текущий публичный IP-адрес — в бр
 searchDescription: "Быстро узнайте свой публичный IPv4 или IPv6 адрес в браузере или через curl."
 layout: "my-ip"
 toolScript: "js/tools/my-ip.js"
-searchExclude: true
 ---
 
 <section class="tool-card" aria-labelledby="tool-myip-title">

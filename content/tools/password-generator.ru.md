@@ -4,7 +4,6 @@ description: "Сгенерируйте криптографически случ
 searchDescription: "Надёжный генератор паролей на основе Web Crypto API с отбраковкой смещения и настраиваемыми наборами символов."
 layout: "password-generator"
 toolScript: "js/tools/password-generator.js"
-searchExclude: true
 ---
 
 <section class="tool-card" aria-labelledby="tool-pwgen-title">

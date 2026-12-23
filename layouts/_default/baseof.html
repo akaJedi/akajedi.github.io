@@ -15,14 +15,12 @@
 
     <main id="main-content" class="container" tabindex="-1">
         {{ block "main" . }}{{ end }}
-        {{ partial "author-journey.html" . }}
     </main>
 
     <div class="d-print-none">
         {{ partial "footer.html" . }}
     </div>
 
-    {{ partial "chat-widget.html" . }}
     {{ partial "base-foot.html" . }}
 
     {{ block "footerfiles" . }}

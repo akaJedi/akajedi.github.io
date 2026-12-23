@@ -30,7 +30,7 @@ Worth doing soon because `content/privacy.md` currently tells visitors "Closed a
 
 ### 3. GitHub Actions pinning — now consistent, keep it that way
 
-`deploy.yml`, `regression-tests.yml`, and `update-resumes.yml` all now pin every action (first- and third-party) to a commit SHA with a version comment, rather than a mutable tag. When bumping a version, resolve the new tag's commit SHA (`gh api repos/<owner>/<repo>/git/refs/tags/<tag>`, dereferencing an annotated tag object if `type` is `"tag"` rather than `"commit"`) and update both the SHA and the version comment together — don't let the comment drift from the actual pinned commit.
+`deploy.yml` and `regression-tests.yml` all now pin every action (first- and third-party) to a commit SHA with a version comment, rather than a mutable tag. When bumping a version, resolve the new tag's commit SHA (`gh api repos/<owner>/<repo>/git/refs/tags/<tag>`, dereferencing an annotated tag object if `type` is `"tag"` rather than `"commit"`) and update both the SHA and the version comment together — don't let the comment drift from the actual pinned commit.
 
 ### 4. Automated i18n-completeness check
 
@@ -46,9 +46,9 @@ Three RU pages (`/skills`, `/search`, one `/experience/` entry) were 404ing or s
 
 Was an orphaned, unreferenced config file (not loaded by any Hugo command, npm script, or CI workflow) containing `params.languages.selector.disable`/`params.colorTheme.selector.disable` keys that no longer exist in `hugo.toml` after the language/theme-selector rework. Deleted as part of this audit.
 
-### 7. Confirm `update-resumes.yml`'s direct-push-to-main is intentional
+### 7. Résumé metadata workflow — retired
 
-That workflow pushes directly to `main` from CI (`git push` after committing `data/resumes.yaml` updates), bypassing the repository ruleset's PR-review requirement the same way an admin's manual bypass would. This is very likely deliberate (fully automated metadata regeneration, not a content/behavior change), but it's worth a one-line comment in the workflow file confirming that, so a future reader doesn't mistake it for an accidental gap in branch protection.
+The personal résumé is maintained on tolochko.ru. F12 no longer publishes résumé metadata.
 
 ## Out of scope for this pass
 

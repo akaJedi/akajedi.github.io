@@ -9,7 +9,7 @@ preview_urls = false
 enabled = true
 
 [vars]
-ALLOWED_ORIGIN = "https://www.f12.biz,https://f12.biz,https://cloudflare.f12.biz,https://f12-biz.pages.dev,https://netlify.f12.biz,https://f12-biz.netlify.app,https://github.f12.biz"
+ALLOWED_ORIGIN = "https://www.f12.biz,https://f12.biz,https://cloudflare.f12.biz,https://f12-biz.pages.dev,https://netlify.f12.biz,https://f12-biz.netlify.app,https://github.f12.biz,https://tolochko.ru"
 OWNER_TIMEZONE = "America/Los_Angeles"
 QUIET_HOURS_START = "23"
 QUIET_HOURS_END = "6"

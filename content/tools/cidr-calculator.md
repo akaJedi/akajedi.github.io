@@ -4,7 +4,6 @@ description: "Calculate a subnet's network address, broadcast address, mask, and
 searchDescription: "CIDR / subnet calculator with public vs. private IP range classification and quick-reference tables."
 layout: "cidr-calculator"
 toolScript: "js/tools/cidr-calculator.js"
-searchExclude: true
 ---
 
 <section class="tool-card" aria-labelledby="tool-calc-title">

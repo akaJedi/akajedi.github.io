@@ -7,6 +7,7 @@
         <div class="footer_left col-12 col-lg-4 mb-3 mb-lg-0 text-center text-lg-start">
           <div class="footer__copy">
             <span>{{ i18n "footer_notice" | safeHTML }}</span>
+            <span aria-hidden="true"> · </span><a href="{{ relLangURL "author/" }}">{{ if eq .Lang "ru" }}Автор{{ else }}Author{{ end }}</a>
           </div>
         </div>
         <div class="footer_links col-12 col-lg-8 mb-3 mb-lg-0 text-center text-lg-start">

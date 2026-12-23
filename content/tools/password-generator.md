@@ -4,7 +4,6 @@ description: "Generate a cryptographically random password entirely in your brow
 searchDescription: "Secure password generator using the Web Crypto API with rejection sampling and configurable character sets."
 layout: "password-generator"
 toolScript: "js/tools/password-generator.js"
-searchExclude: true
 ---
 
 <section class="tool-card" aria-labelledby="tool-pwgen-title">

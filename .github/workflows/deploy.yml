@@ -23,7 +23,7 @@ jobs:
       - name: Setup Hugo (Extended)
         uses: peaceiris/actions-hugo@2752ce1d29631191ea3f27c23495fa06139a5b78 # v3.2.1
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.172.3'
           extended: true
 
       - name: Setup Node.js
@@ -34,6 +34,9 @@ jobs:
 
       - name: Install frontend dependencies
         run: npm ci
+
+      - name: Configure Dart Sass
+        run: echo "$GITHUB_WORKSPACE/node_modules/sass-embedded-linux-x64/dart-sass" >> "$GITHUB_PATH"
 
       - name: Run regression suite
         run: npm test

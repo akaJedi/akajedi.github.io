@@ -30,7 +30,7 @@
 
 ## Footer
 - id: "footer_notice"
-  translation: "© Denis Tolochko"
+  translation: "© F12 Lab"
 
 - id: "language"
   translation: "Language"
@@ -47,10 +47,10 @@
 
 ## Homepage head title
 - id: "head_title"
-  translation: "F12 — Бесплатные инструменты для инженеров | IT Systems Operations Engineer"
+  translation: "F12 Lab — Бесплатные инструменты для инженеров"
 
 - id: "head_description"
-  translation: "Растущий набор бесплатных, честных утилит для IT-инженеров и специалистов по инфраструктуре, от IT Systems Operations Engineer."
+  translation: "Бесплатные инструменты для диагностики сети, доменов, безопасности и эксплуатации инфраструктуры."
 
 
 ## Blog

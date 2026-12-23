@@ -12,7 +12,7 @@ translationKey = "homepage"
     <p class="summer-hero__role">Небольшой набор инструментов, который постоянно растёт</p>
     <p class="summer-hero__lead">Простые, честные инструменты для повседневных мелочей инфраструктурной и IT-работы — проверить IP, посчитать подсеть, безопасно сгенерировать пароль. Без аккаунтов, без навязчивых предложений, без тёмных паттернов.</p>
     <p class="summer-hero__context">Всё здесь работает на стороне клиента, где это возможно, и честно говорит, что отправляется куда-либо, а что нет. Если это экономит инженеру пять минут в два часа ночи — цель достигнута.</p>
-    <p class="summer-hero__note">Создаётся и поддерживается <a href="/ru/author/">Денисом Толочко</a>, IT Systems Operations Engineer — <a href="/ru/contact/">напишите мне</a> или <a href="/ru/tools/">посмотрите инструменты</a>.</p>
+    <p class="summer-hero__note"><a href="/ru/contact/">Связаться с F12</a>.</p>
   </div>
   <div class="summer-signal">
     <div class="summer-signal__ring summer-signal__ring--one" data-signal-wheel role="button" tabindex="0" aria-label="Проведите вниз, чтобы ускорить колесо"></div>
@@ -74,35 +74,3 @@ translationKey = "homepage"
 
 {{< tools-preview >}}
 
-<section class="summer-proof">
-  <div>
-    <p class="summer-kicker">Кто за этим стоит</p>
-    <h2><a href="/ru/author/">Денис Толочко</a>, IT Systems Operations Engineer.</h2>
-  </div>
-  <div class="summer-proof__links">
-    <a href="/ru/author/">Автор</a>
-    <a href="/ru/experience/">Опыт</a>
-    <a href="/resume/">Резюме</a>
-  </div>
-</section>
-
-<section class="summer-notes">
-  <div class="summer-notes__visual" aria-hidden="true">
-    <span></span><span></span><span></span><span></span>
-  </div>
-  <div>
-    <p class="summer-kicker">Заметки и исследования</p>
-    <h2>Пишу об инфраструктуре, эксплуатации и работе за кулисами.</h2>
-    <p>Короткие технические заметки, размышления о карьере и практическая документация из системной работы.</p>
-    <a class="summer-read-more" href="/ru/blog/">Читать блог</a>
-  </div>
-</section>
-
-<section class="summer-social" aria-label="Профили и контакты">
-  {{< platform-links >}}
-    {{< link icon="square-github" label="GitHub" url="https://github.com/akajedi" >}}
-    {{< link icon="linkedin" label="LinkedIn" url="https://www.linkedin.com/in/denistolochko" >}}
-    {{< link icon="square-twitter" label="Twitter" url="https://twitter.com/denistolochko" >}}
-    {{< link icon="email" label="Открыть чат на сайте" url="/ru/contact/" >}}
-  {{< /platform-links >}}
-</section>

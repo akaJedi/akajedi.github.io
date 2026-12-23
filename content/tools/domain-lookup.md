@@ -4,7 +4,6 @@ description: "Audit DNS and registration controls, then compare Cloudflare and G
 searchDescription: "Standards-backed DNS health and resolver comparison for NS, DNSSEC, MX, SPF, DMARC, CAA, MTA-STS, and domain expiration."
 layout: "domain-lookup"
 toolScript: "js/tools/domain-lookup.js"
-searchExclude: true
 ---
 
 <section class="tool-card domain-inspector" aria-labelledby="tool-lookup-title">

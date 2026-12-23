@@ -4,7 +4,6 @@ description: "Вычислите адрес сети, широковещател
 searchDescription: "Калькулятор CIDR / подсетей с определением публичных и приватных диапазонов IP и справочными таблицами."
 layout: "cidr-calculator"
 toolScript: "js/tools/cidr-calculator.js"
-searchExclude: true
 ---
 
 <section class="tool-card" aria-labelledby="tool-calc-title">
