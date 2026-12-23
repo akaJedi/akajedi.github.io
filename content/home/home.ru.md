@@ -12,7 +12,7 @@ translationKey = "homepage"
     <p class="summer-hero__role">Небольшой набор инструментов, который постоянно растёт</p>
     <p class="summer-hero__lead">Простые, честные инструменты для повседневных мелочей инфраструктурной и IT-работы — проверить IP, посчитать подсеть, безопасно сгенерировать пароль. Без аккаунтов, без навязчивых предложений, без тёмных паттернов.</p>
     <p class="summer-hero__context">Всё здесь работает на стороне клиента, где это возможно, и честно говорит, что отправляется куда-либо, а что нет. Если это экономит инженеру пять минут в два часа ночи — цель достигнута.</p>
-    <p class="summer-hero__note">Создатель — <a href="https://tolochko.ru/ru/about/">Денис Толочко</a>. <a href="/ru/contact/">Связаться с F12</a>.</p>
+    <p class="summer-hero__note"><a href="/ru/contact/">Связаться с F12</a>.</p>
   </div>
   <div class="summer-signal">
     <div class="summer-signal__ring summer-signal__ring--one" data-signal-wheel role="button" tabindex="0" aria-label="Проведите вниз, чтобы ускорить колесо"></div>

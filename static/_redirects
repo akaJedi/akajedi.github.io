@@ -1,5 +1,4 @@
 /about/ https://tolochko.ru/about/ 301
-/author/ https://tolochko.ru/about/ 301
 /author/evidence/ https://tolochko.ru/references/ 301
 /blog/ https://tolochko.ru/blog/ 301
 /blog/abstract-class/ https://tolochko.ru/blog/abstract-class/ 301
@@ -72,7 +71,6 @@
 /now/ https://tolochko.ru/now/ 301
 /resume/ https://tolochko.ru/resume/ 301
 /ru/about/ https://tolochko.ru/ru/about/ 301
-/ru/author/ https://tolochko.ru/ru/about/ 301
 /ru/author/evidence/ https://tolochko.ru/ru/references/ 301
 /ru/blog/ https://tolochko.ru/ru/blog/ 301
 /ru/blog/abstraktnyy-klass/ https://tolochko.ru/ru/blog/abstraktnyy-klass/ 301

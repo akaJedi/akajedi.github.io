@@ -161,7 +161,7 @@ test("contact route provides the F12 support and personal-site handoff", async (
 
 test("personal archive is absent from F12 output and navigation", async () => {
   for (const prefix of ["", "ru/"]) {
-    for (const section of ["author", "experience", "education", "skills", "resume", "blog", "denistolochko"]) {
+    for (const section of ["experience", "education", "skills", "resume", "blog", "denistolochko"]) {
       const redirect = await readBuilt(prefix + section + "/index.html");
       assert.match(redirect, /name="?robots"? content="?noindex/);
       assert.match(redirect, /https:\/\/tolochko\.ru\//);
@@ -169,6 +169,11 @@ test("personal archive is absent from F12 output and navigation", async () => {
     }
     const html = await readBuilt(prefix + "index.html");
     assert.match(html, /F12 Lab/);
+    const footer = html.slice(html.indexOf("<footer"));
+    assert.match(footer, /href=[^>]*author\//);
+    assert.doesNotMatch(html.slice(0, html.indexOf("<footer")), /https:\/\/tolochko\.ru\/(?:ru\/)?about\//);
+    const author = await readBuilt(prefix + "author/index.html");
+    assert.match(author, /https:\/\/tolochko\.ru\/(?:ru\/)?about\//);
     assert.doesNotMatch(html, /linkedin\.com\/in\/denistolochko|twitter\.com\/denistolochko/);
   }
 });

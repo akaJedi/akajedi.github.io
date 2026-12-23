@@ -12,7 +12,7 @@ translationKey = "homepage"
     <p class="summer-hero__role">A small toolbox, always growing</p>
     <p class="summer-hero__lead">Small, honest tools for the everyday friction of infrastructure and ops work — checking an IP, working out a subnet, generating a password safely. No accounts, no upsells, no dark patterns.</p>
     <p class="summer-hero__context">Everything here runs client-side wherever that's possible, and says plainly what it does and doesn't send anywhere. If it saves one engineer five minutes at 2am, it's done its job.</p>
-    <p class="summer-hero__note">Maintained by <a href="https://tolochko.ru/about/">Denis Tolochko</a>. <a href="/contact/">Contact F12</a>.</p>
+    <p class="summer-hero__note"><a href="/contact/">Contact F12</a>.</p>
   </div>
   <div class="summer-signal">
     <div class="summer-signal__ring summer-signal__ring--one" data-signal-wheel role="button" tabindex="0" aria-label="Swipe down to accelerate the wheel"></div>
